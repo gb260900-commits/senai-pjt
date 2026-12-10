@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pops Peças - As melhores peças para motos em Suzano, SP. Qualidade, garantia e entrega rápida. Atendimento especializado desde 2015.">
+    <meta name="theme-color" content="#FF6B00">
+    <title>Pops Peças | Peças de Moto em Suzano - SP</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Schema.org LocalBusiness JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoPartsStore",
+      "name": "Pops Peças",
+      "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua das Motos, 123, Centro",
+        "addressLocality": "Suzano",
+        "addressRegion": "SP",
+        "postalCode": "08670-000",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.5425,
+        "longitude": -46.3109
+      },
+      "telephone": "+5511987654321",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ],
+      "priceRange": "$$"
+    }
+    </script>
+
+    <style>
+        /* =========================================================
+           VARIÁVEIS E RESET
+           ========================================================= */
+        :root {
+            --color-bg: #F9F7F2;
+            --color-surface: #FFFFFF;
+            --color-text: #1A1A1A;
+            --color-text-muted: #64748B;
+            --color-primary: #FF6B00;
+            --color-primary-hover: #E55A00;
+            --color-secondary: #E2E8F0;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --color-bg: #121212;
+            --color-surface: #1E1E1E;
+            --color-text: #F1F5F9;
+            --color-text-muted: #94A3B8;
+            --color-secondary: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* =========================================================
+           UTILITÁRIOS E TIPOGRAFIA
+           ========================================================= */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 96px 0; }
+        h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; font-weight: 700; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { max-width: 65ch; color: var(--color-text-muted); margin-bottom: 1.5rem; }
+        .text-primary { color: var(--color-primary); font-style: italic; }
+        .text-center { text-align: center; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px; border-radius: 50px; font-weight: 600;
+            text-decoration: none; transition: var(--transition); border: none; cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary { background-color: var(--color-primary); color: white; }
+        .btn-primary:hover { background-color: var(--color-primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--color-text); color: var(--color-text); }
+        .btn-outline:hover { background-color: var(--color-text); color: var(--color-bg); }
+
+        /* =========================================================
+           COMPONENTES GLOBAIS (Grain, Scroll Progress, Header)
+           ========================================================= */
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; background: var(--color-primary);
+            width: 0%; z-index: 10001; transition: width 0.1s;
+        }
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 20px 0; transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0,0,0,0.05); padding: 12px 0;
+        }
+        [data-theme="dark"] header.scrolled { background: rgba(18, 18, 18, 0.8); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--color-text); cursor: pointer; user-select: none; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--color-text); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--color-primary); }
+        .theme-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--color-text); }
+
+        /* =========================================================
+           PÁGINAS E ROTEAMENTO
+           ========================================================= */
+        .page { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .page.active { display: block; opacity: 1; }
+
+        /* =========================================================
+           HERO SECTION
+           ========================================================= */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; position: relative;
+            padding-top: 80px; overflow: hidden;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-image-wrapper { position: relative; z-index: 2; }
+        .hero-image {
+            width: 100%; height: auto; border-radius: var(--radius-lg);
+            transform: rotate(2deg); box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+        .hero-image:hover { transform: rotate(0deg) scale(1.02); }
+        .hero-blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: 1;
+            animation: float 8s ease-in-out infinite;
+        }
+        .blob-1 { width: 300px; height: 300px; background: var(--color-primary); top: 10%; right: -5%; }
+        .blob-2 { width: 200px; height: 200px; background: #FFD166; bottom: 10%; left: 40%; animation-delay: 2s; }
+        .floating-badge {
+            position: absolute; background: var(--color-surface); padding: 16px 24px;
+            border-radius: var(--radius-md); box-shadow: var(--shadow-lg); z-index: 3;
+            display: flex; align-items: center; gap: 12px; font-weight: 600;
+        }
+        .badge-1 { top: 10%; left: -20px; animation: float 6s ease-in-out infinite; }
+        .badge-2 { bottom: 15%; right: -20px; animation: float 7s ease-in-out infinite reverse; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* =========================================================
+           AUTHORITY STRIP & MARQUEE
+           ========================================================= */
+        .authority-strip {
+            background: var(--color-surface); margin-top: -60px; position: relative; z-index: 10;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 32px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center;
+        }
+        .counter-value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--color-primary); display: block; }
+        .counter-label { font-size: 0.9rem; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .marquee-container { background: var(--color-text); color: var(--color-bg); padding: 16px 0; overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+        .marquee-item { display: inline-block; padding: 0 40px; font-weight: 600; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* =========================================================
+           DESTAQUE DO MÊS & GRID DE PRODUTOS
+           ========================================================= */
+        .highlight-card {
+            background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-secondary) 100%);
+            border-radius: var(--radius-lg); padding: 48px; display: grid; grid-template-columns: 1fr 1fr;
+            gap: 48px; align-items: center; position: relative; overflow: hidden;
+        }
+        .highlight-badge {
+            position: absolute; top: 24px; right: 24px; background: var(--color-primary);
+            color: white; padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .highlight-img { width: 100%; border-radius: var(--radius-md); transform: rotate(-3deg); box-shadow: var(--shadow-lg); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .product-card {
+            background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid transparent;
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--color-primary); }
+        .product-img-wrapper { overflow: hidden; height: 220px; }
+        .product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover .product-img { transform: scale(1.07); }
+        .product-info { padding: 24px; }
+        .product-price { color: var(--color-primary); font-weight: 700; font-size: 1.25rem; margin-top: 8px; display: block; }
+
+        /* =========================================================
+           GALERIA ASSIMÉTRICA & DEPOIMENTOS
+           ========================================================= */
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px; }
+        .gallery-item { position: relative; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-caption {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white; transform: translateY(100%); transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .testimonial-card {
+            background: var(--color-surface); padding: 32px; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm); position: relative;
+        }
+        .quote-icon { font-size: 4rem; color: var(--color-primary); opacity: 0.2; position: absolute; top: 16px; left: 24px; font-family: serif; line-height: 1; }
+        .stars { color: #FBBF24; margin-bottom: 16px; }
+
+        /* =========================================================
+           FAQ & CONTATO
+           ========================================================= */
+        .faq-item { border-bottom: 1px solid var(--color-secondary); margin-bottom: 16px; }
+        .faq-question {
+            width: 100%; text-align: left; padding: 20px 0; background: none; border: none;
+            font-size: 1.1rem; font-weight: 600; color: var(--color-text); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-icon { font-size: 1.5rem; transition: transform 0.3s ease; color: var(--color-primary); }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 20px; }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-input, .form-textarea {
+            width: 100%; padding: 14px; border: 1px solid var(--color-secondary);
+            border-radius: 8px; background: var(--color-surface); color: var(--color-text);
+            font-family: var(--font-body); transition: var(--transition);
+        }
+        .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+
+        /* =========================================================
+           FOOTER & MOBILE STICKY BAR
+           ========================================================= */
+        footer { background: var(--color-text); color: var(--color-bg); padding: 64px 0 32px; margin-top: 64px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-links a { display: block; color: var(--color-text-muted); text-decoration: none; margin-bottom: 12px; transition: var(--transition); }
+        .footer-links a:hover { color: var(--color-primary); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; color: var(--color-text-muted); font-size: 0.9rem; }
+
+        .mobile-sticky-bar {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+            background: var(--color-surface); box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            z-index: 999; padding: 12px 24px; gap: 12px;
+        }
+        .mobile-sticky-bar .btn { flex: 1; justify-content: center; padding: 12px; font-size: 0.9rem; }
+
+        /* =========================================================
+           EASTER EGG & MODAL
+           ========================================================= */
+        .emoji-rain {
+            position: fixed; top: -50px; font-size: 24px; z-index: 10000;
+            animation: fall linear forwards; pointer-events: none;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+            z-index: 2000; display: none; align-items: center; justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: var(--color-surface); padding: 40px; border-radius: var(--radius-lg);
+            max-width: 500px; width: 90%; text-align: center; position: relative;
+        }
+        .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--color-text-muted); }
+
+        /* =========================================================
+           RESPONSIVIDADE
+           ========================================================= */
+        @media (max-width: 968px) {
+            .hero-grid, .highlight-card, .contact-grid { grid-template-columns: 1fr; }
+            .hero-image { transform: rotate(0); margin-top: 32px; }
+            .authority-strip { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; } /* Simplificado para o exemplo, ideal seria menu hamburger */
+        }
+        @media (max-width: 768px) {
+            .mobile-sticky-bar { display: flex; }
+            footer { padding-bottom: 100px; } /* Espaço para a sticky bar */
+            .hero { min-height: auto; padding: 120px 0 60px; }
+            .section-padding { padding: 64px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Efeitos Globais -->
+    <div class="grain-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="#" class="logo" id="siteLogo" onclick="showPage('home')">Pops <span class="text-primary">Peças</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home')">Início</a></li>
+                    <li><a href="#servicos" onclick="showPage('home')">Peças</a></li>
+                    <li><a href="#faq" onclick="showPage('home')">FAQ</a></li>
+                    <li><a href="#contato" onclick="showPage('home')">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">🌙</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             PÁGINA: HOME
+             ========================================================= -->
+        <div id="page-home" class="page active">
+            <!-- Hero -->
+            <section class="hero container">
+                <div class="hero-blob blob-1"></div>
+                <div class="hero-blob blob-2"></div>
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1>Sua moto merece peças <span class="text-primary">originais</span> e entrega <span class="text-primary">rápida</span>.</h1>
+                        <p>Desde 2015, a Pops Peças é a referência em Suzano e região. Qualidade garantida, preço justo e o atendimento especializado que você confia para não ficar na mão.</p>
+                        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
+                            <a href="#contato" class="btn btn-primary">Solicitar Cotação Agora</a>
+                            <a href="#servicos" class="btn btn-outline">Ver Catálogo</a>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80" alt="Motocicleta moderna" class="hero-image" width="600" height="400" loading="eager" decoding="async">
+                        <div class="floating-badge badge-1">
+                            <span>🛡️</span> Garantia de Fábrica
+                        </div>
+                        <div class="floating-badge badge-2">
+                            <span>🚀</span> Entrega em até 2h (Suzano)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Faixa de Autoridade -->
+            <section class="container">
+                <div class="authority-strip" id="counterStrip">
+                    <div>
+                        <span class="counter-value" data-target="11">0</span>
+                        <span class="counter-label">Anos de Mercado</span>
+                    </div>
+                    <div>
+                        <span class="counter-value" data-target="15000">0</span>
+                        <span class="counter-label">Peças Vendidas</span>
+                    </div>
+                    <div>
+                        <span class="counter-value" data-target="98">0</span>
+                        <span class="counter-label">% Clientes Satisfeitos</span>
+                    </div>
+                    <div>
+                        <span class="counter-value" data-target="50">0</span>
+                        <span class="counter-label">Marcas Disponíveis</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marquee -->
+            <div class="marquee-container" style="margin-top: 64px;">
+                <div class="marquee-content">
+                    <span class="marquee-item">⚙️ Motores</span>
+                    <span class="marquee-item">🔧 Suspensão</span>
+                    <span class="marquee-item">🛑 Freios</span>
+                    <span class="marquee-item">⛓️ Transmissão</span>
+                    <span class="marquee-item">💡 Elétrica</span>
+                    <span class="marquee-item">🛡️ Carenagens</span>
+                    <span class="marquee-item">⚙️ Motores</span>
+                    <span class="marquee-item">🔧 Suspensão</span>
+                    <span class="marquee-item">🛑 Freios</span>
+                    <span class="marquee-item">⛓️ Transmissão</span>
+                    <span class="marquee-item">💡 Elétrica</span>
+                    <span class="marquee-item">🛡️ Carenagens</span>
+                </div>
+            </div>
+
+            <!-- Destaque do Mês -->
+            <section class="section-padding container">
+                <div class="highlight-card">
+                    <span class="highlight-badge">🔥 Edição Limitada</span>
+                    <div>
+                        <h2>Kit Relação Reforçada <span class="text-primary">Premium</span></h2>
+                        <p>Ideal para quem busca durabilidade e desempenho. Inclui coroa, pinhão e corrente com tratamento térmico especial. Compatível com as principais linhas 150cc e 160cc.</p>
+                        <ul style="list-style: none; margin-bottom: 24px; color: var(--color-text-muted);">
+                            <li>✅ Aço carbono de alta resistência</li>
+                            <li>✅ Vedação O-ring para maior vida útil</li>
+                            <li>✅ Instalação inclusa na compra</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" onclick="openWhatsApp('Olá! Vi o Kit Relação Premium no site e quero saber se tem para minha moto.')">Garantir Meu Kit</a>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1596706037773-957595d37e3d?w=800&q=80" alt="Kit relação moto" class="highlight-img" width="500" height="350" loading="lazy" decoding="async">
+                </div>
+            </section>
+
+            <!-- Serviços / Produtos -->
+            <section id="servicos" class="section-padding container">
+                <div class="text-center" style="margin-bottom: 48px;">
+                    <h2>Nossas <span class="text-primary">Categorias</span></h2>
+                    <p>Tudo o que sua moto precisa, em um só lugar. Peças novas, originais e com nota fiscal.</p>
+                </div>
+                <div class="products-grid">
+                    <!-- Card 1 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80" alt="Óleo e Lubrificantes" class="product-img" width="400" height="220" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h3>Óleos e Lubrificantes</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 8px;">Sintéticos e semissintéticos das melhores marcas para proteger seu motor.</p>
+                            <span class="product-price">A partir de R$ 45,00</span>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80" alt="Freios e Pastilhas" class="product-img" width="400" height="220" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h3>Sistema de Freios</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 8px;">Pastilhas, discos e fluido de freio para sua segurança em primeiro lugar.</p>
+                            <span class="product-price">A partir de R$ 65,00</span>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1625043484555-47841a752840?w=800&q=80" alt="Suspensão e Pneus" class="product-img" width="400" height="220" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h3>Suspensão e Pneus</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 8px;">Amortecedores, retentores e pneus para todas as cilindradas.</p>
+                            <span class="product-price">A partir de R$ 120,00</span>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84f3d?w=800&q=80" alt="Acessórios e Capacetes" class="product-img" width="400" height="220" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h3>Acessórios e Proteção</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 8px;">Capacetes, luvas, travas e suportes de celular certificados.</p>
+                            <span class="product-price">A partir de R$ 89,00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeria -->
+            <section class="section-padding container">
+                <h2 class="text-center" style="margin-bottom: 48px;">Nossa <span class="text-primary">Estrutura</span></h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item wide">
+                        <img src="https://images.unsplash.com/photo-1599256621730-d3ae1c9c5519?w=800&q=80" alt="Balcão de atendimento" width="600" height="250" loading="lazy" decoding="async">
+                        <div class="gallery-caption">Atendimento Personalizado</div>
+                    </div>
+                    <div class="gallery-item tall">
+                        <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=800&q=80" alt="Estoque organizado" width="300" height="516" loading="lazy" decoding="async">
+                        <div class="gallery-caption">Estoque Completo</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80" alt="Peças detalhe" width="300" height="250" loading="lazy" decoding="async">
+                        <div class="gallery-caption">Qualidade Garantida</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80" alt="Moto pronta" width="300" height="250" loading="lazy" decoding="async">
+                        <div class="gallery-caption">Pronta para a estrada</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Depoimentos -->
+            <section class="section-padding container" style="background: var(--color-secondary); border-radius: var(--radius-lg);">
+                <h2 class="text-center" style="margin-bottom: 48px;">Quem compra, <span class="text-primary">recomenda</span></h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p style="margin-bottom: 16px;">"Salvou meu fim de semana! Precisei de um cabo de embreagem urgente e entregaram na minha casa em Suzano em menos de 1 hora. Preço justo e peça original."</p>
+                        <strong>— Ricardo M.</strong>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p style="margin-bottom: 16px;">"Atendimento nota 10. O Carlos sabia exatamente qual peça eu precisava só pelo modelo da minha moto. Não preciso ir em outro lugar."</p>
+                        <strong>— Fernanda S.</strong>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="quote-icon">"</div>
+                        <div class="stars">★★★★★</div>
+                        <p style="margin-bottom: 16px;">"Compro peças para minha oficina aqui há 3 anos. Nunca tive problema com garantia e o desconto para parceiros é excelente."</p>
+                        <strong>— Mecânica do Zé</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="section-padding container">
+                <h2 class="text-center" style="margin-bottom: 48px;">Perguntas <span class="text-primary">Frequentes</span></h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item">
+                        <button class="faq-question">As peças são originais ou paralelas? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>Trabalhamos predominantemente com peças originais de fábrica (OEM) e linhas "primeira linha" certificadas pelo Inmetro, garantindo a segurança e a durabilidade da sua moto.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Vocês entregam em Suzano e região? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>Sim! Entregas no centro de Suzano são gratuitas para compras acima de R$ 150,00. Para Mogi, Poá e Itaquaquecetuba, consulte a taxa de entrega via WhatsApp.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Como sei se a peça serve na minha moto? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>Basta nos enviar o modelo, ano e chassi da sua moto pelo WhatsApp. Nossa equipe confere no sistema antes de fechar o pedido, evitando trocas e devoluções.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Qual a política de garantia? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>Todas as peças novas possuem garantia mínima de 3 meses contra defeitos de fabricação, conforme o Código de Defesa do Consumidor, direto com nossa loja.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contato -->
+            <section id="contato" class="section-padding container">
+                <div class="contact-grid">
+                    <div>
+                        <h2>Fale com a <span class="text-primary">Especialista</span></h2>
+                        <p>Preencha o formulário ou chame no WhatsApp. Respondemos em minutos durante o horário comercial.</p>
+                        <div style="margin-top: 32px;">
+                            <p><strong>📍 Endereço:</strong><br>Rua das Motos, 123, Centro, Suzano - SP, 08670-000</p>
+                            <p><strong>📞 Telefone:</strong><br>(11) 98765-4321</p>
+                            <p><strong>✉️ E-mail:</strong><br>contato@popspecas.com.br</p>
+                            <p><strong>🕒 Horário:</strong><br>Seg a Sex: 08h às 18h | Sáb: 08h às 13h</p>
+                        </div>
+                    </div>
+                    <form id="contactForm" style="background: var(--color-surface); padding: 32px; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Nome Completo</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phone">WhatsApp (com DDD)</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="moto">Modelo da Moto (Ex: CG 160 Titan 2020)</label>
+                            <input type="text" id="moto" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="message">Peças que você precisa</label>
+                            <textarea id="message" class="form-textarea" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar Cotação via WhatsApp</button>
+                        <p style="font-size: 0.8rem; margin-top: 16px; text-align: center;">Seus dados estão seguros e não serão compartilhados.</p>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             PÁGINA: POLÍTICA DE PRIVACIDADE
+             ========================================================= -->
+        <div id="page-privacy" class="page container section-padding">
+            <h2>Política de Privacidade</h2>
+            <p>Última atualização: Dezembro de 2026</p>
+            <p>A <strong>Pops Peças</strong> (CNPJ: 12.345.678/0001-90), localizada em Suzano/SP, valoriza a sua privacidade. Esta política descreve como coletamos, usamos e protegemos seus dados pessoais em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+            
+            <h3>1. Dados Coletados</h3>
+            <p>Coletamos nome, telefone, e-mail, modelo da motocicleta e endereço apenas quando você os fornece voluntariamente através do formulário de contato, WhatsApp ou ligação, com a finalidade exclusiva de cotação, venda e entrega de peças.</p>
+            
+            <h3>2. Finalidade e Base Legal</h3>
+            <p>O tratamento dos dados é baseado no <strong>consentimento</strong> e na <strong>execução de contrato</strong> (compra e venda). Não vendemos, alugamos ou compartilhamos seus dados com terceiros para fins de marketing não autorizado.</p>
+            
+            <h3>3. Seus Direitos</h3>
+            <p>Você pode solicitar, a qualquer momento, o acesso, correção ou exclusão de seus dados pessoais enviando um e-mail para contato@popspecas.com.br.</p>
+            
+            <h3>4. Cookies</h3>
+            <p>Utilizamos cookies essenciais para o funcionamento do site (como preferência de tema escuro) e, mediante seu consentimento, cookies de análise (Google Analytics) para melhorar nossa experiência de usuário.</p>
+            
+            <button class="btn btn-outline" onclick="showPage('home')" style="margin-top: 32px;">← Voltar para o Início</button>
+        </div>
+
+        <!-- =========================================================
+             PÁGINA: CÓDIGO DE ÉTICA
+             ========================================================= -->
+        <div id="page-ethics" class="page container section-padding">
+            <h2>Código de Ética e Conduta</h2>
+            <p>Na Pops Peças, acreditamos que a confiança é o motor do nosso negócio. Nossos princípios são inegociáveis:</p>
+            
+            <h3>1. Segurança em Primeiro Lugar</h3>
+            <p>Comprometemo-nos a vender apenas peças que atendam às normas de segurança do Denatran e Inmetro. Não comercializamos peças usadas ou adulteradas em categorias críticas (freios, suspensão, direção).</p>
+            
+            <h3>2. Transparência Total</h3>
+            <p>Preços claros, sem taxas ocultas. Se uma peça não estiver disponível, informamos imediatamente. Se houver uma opção mais barata e compatível, nós a apresentamos ao cliente.</p>
+            
+            <h3>3. Respeito ao Cliente e Parceiros</h3>
+            <p>Tratamos todos com cordialidade, independentemente do conhecimento técnico sobre motos. Não toleramos qualquer forma de discriminação.</p>
+            
+            <h3>4. Canal de Denúncias</h3>
+            <p>Se você identificar qualquer prática que viole este código por parte de nossa equipe, entre em contato diretamente com a gestão pelo e-mail: etica@popspecas.com.br.</p>
+            
+            <button class="btn btn-outline" onclick="showPage('home')" style="margin-top: 32px;">← Voltar para o Início</button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: white;">Pops <span class="text-primary">Peças</span></h3>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">Sua moto em boas mãos desde 2015. Qualidade, rapidez e confiança em Suzano - SP.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 style="color: white; margin-bottom: 16px;">Links Rápidos</h4>
+                    <a href="#" onclick="showPage('home')">Início</a>
+                    <a href="#servicos" onclick="showPage('home')">Catálogo</a>
+                    <a href="#contato" onclick="showPage('home')">Contato</a>
+                </div>
+                <div class="footer-links">
+                    <h4 style="color: white; margin-bottom: 16px;">Legal</h4>
+                    <a href="#" onclick="showPage('privacy')">Política de Privacidade</a>
+                    <a href="#" onclick="showPage('ethics')">Código de Ética</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2015-2026 Pops Peças. Todos os direitos reservados. CNPJ: 12.345.678/0001-90.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bar -->
+    <div class="mobile-sticky-bar">
+        <a href="#" class="btn btn-outline" onclick="window.location.href='tel:+5511987654321'">📞 Ligar</a>
+        <a href="#" class="btn btn-primary" onclick="openWhatsApp('Olá! Vim pelo site e gostaria de uma cotação.')">💬 WhatsApp</a>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div style="font-size: 3rem; margin-bottom: 16px;">✅</div>
+            <h3>Cotação Pronta!</h3>
+            <p>Você será redirecionado para o WhatsApp da Pops Peças com sua mensagem pré-preenchida. Basta enviar!</p>
+            <button class="btn btn-primary" id="modalWhatsAppBtn" style="margin-top: 16px;">Abrir WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+    <script>
+        // =================================================================
+        // 🚨 PAINEL DE CONFIGURAÇÃO (EDITE APENAS OS VALORES ENTRE ASPAS)
+        // Após alterar, salve, faça commit no GitHub e o Vercel atualizará.
+        // =================================================================
+        const CONFIG = {
+            // 📱 Contato
+            whatsappNumber: "5511987654321", // Apenas números, com 55 e DDD
+            email: "contato@popspecas.com.br",
+            
+            // 📊 Marketing & Analytics (Deixe vazio "" se ainda não tiver)
+            ga4Id: "G-XXXXXXXXXX",           // Google Analytics 4
+            gtmId: "GTM-XXXXXXX",            // Google Tag Manager
+            metaPixelId: "1234567890",       // Meta (Facebook) Pixel
+            googleAdsId: "AW-XXXXXXXXX",     // Google Ads Conversion
+            
+            // 🌐 Domínio
+            siteUrl: "https://popspecas.com.br"
+        };
+        // =================================================================
+
+        // --- 1. GERENCIAMENTO DE ESTADO E TEMA ---
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('gv_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('gv_theme', newTheme);
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // --- 2. ROTEAMENTO SIMPLES (SPA) ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                setTimeout(() => {
+                    if (!page.classList.contains('active')) page.style.display = 'none';
+                }, 400);
+            });
+            
+            const target = document.getElementById(`page-${pageId}`);
+            target.style.display = 'block';
+            setTimeout(() => target.classList.add('active'), 10);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Atualiza título
+            const titles = { 'home': 'Pops Peças | Peças de Moto em Suzano', 'privacy': 'Política de Privacidade | Pops Peças', 'ethics': 'Código de Ética | Pops Peças' };
+            document.title = titles[pageId];
+        }
+
+        // --- 3. HEADER SCROLL & PROGRESS BAR ---
+        const header = document.getElementById('mainHeader');
+        const progressBar = document.getElementById('scrollProgress');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        });
+
+        // --- 4. CONTADORES ANIMADOS (Intersection Observer) ---
+        const counters = document.querySelectorAll('.counter-value');
+        let hasCounted = false;
+
+        const observerOptions = { threshold: 0.5 };
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasCounted) {
+                    hasCounted = true;
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // ms
+                        const increment = target / (duration / 16); 
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.innerText = Math.ceil(current).toLocaleString('pt-BR');
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target.toLocaleString('pt-BR') + (target === 98 ? '%' : '+');
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const counterStrip = document.getElementById('counterStrip');
+        if (counterStrip) counterObserver.observe(counterStrip);
+
+        // --- 5. FAQ ACCORDION ---
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Fecha todos
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Abre o clicado se não estava aberto
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // --- 6. FORMULÁRIO INTELIGENTE (LocalStorage + WhatsApp) ---
+        const form = document.getElementById('contactForm');
+        const formFields = ['name', 'phone', 'moto', 'message'];
+
+        // Carregar rascunho
+        formFields.forEach(field => {
+            const saved = localStorage.getItem(`gv_form_${field}`);
+            if (saved) document.getElementById(field).value = saved;
+            
+            // Salvar ao digitar
+            document.getElementById(field).addEventListener('input', (e) => {
+                localStorage.setItem(`gv_form_${field}`, e.target.value);
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const moto = document.getElementById('moto').value;
+            const message = document.getElementById('message').value;
+            
+            // Limpar rascunho
+            formFields.forEach(field => localStorage.removeItem(`gv_form_${field}`));
+            
+            // Montar mensagem
+            const utmSource = localStorage.getItem('gv_utm_source') || 'site';
+            const fullMessage = `Olá, Pops Peças! Me chamo *${name}*.\nTenho uma *${moto}* e gostaria de cotar:\n${message}\n\n(Vim pelo ${utmSource})`;
+            
+            const encodedMsg = encodeURIComponent(fullMessage);
+            const waLink = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMsg}`;
+            
+            // Mostrar modal
+            document.getElementById('modalWhatsAppBtn').onclick = () => {
+                window.open(waLink, '_blank');
+                closeModal();
+            };
+            document.getElementById('successModal').classList.add('active');
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function openWhatsApp(msg) {
+            const utmSource = localStorage.getItem('gv_utm_source') || 'site';
+            const fullMsg = `${msg}\n\n(Vim pelo ${utmSource})`;
+            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(fullMsg)}`, '_blank');
+        }
+
+        // --- 7. RASTREAMENTO DE UTM ---
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('utm_source')) {
+            localStorage.setItem('gv_utm_source', urlParams.get('utm_source'));
+        }
+        if (urlParams.has('utm_campaign')) {
+            localStorage.setItem('gv_utm_campaign', urlParams.get('utm_campaign'));
+        }
+
+        // --- 8. EASTER EGG (3 cliques no logo) ---
+        let logoClicks = 0;
+        let clickTimer;
+        document.getElementById('siteLogo').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+            logoClicks++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { logoClicks = 0; }, 1000);
+            
+            if (logoClicks === 3) {
+                logoClicks = 0;
+                triggerEmojiRain();
+            }
+        });
+
+        function triggerEmojiRain() {
+            const emojis = ['🏍️', '🔧', '⚙️', '🔩', '🏁'];
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement('div');
+                el.classList.add('emoji-rain');
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }
+        }
+
+        // --- 9. INICIALIZAÇÃO DE MARKETING (Condicionada ao Consentimento) ---
+        // Simulação: em produção, o banner de cookies definiria 'gv_consent' = 'accepted'
+        // localStorage.setItem('gv_consent', 'accepted'); // Descomente para testar
+        
+        function initMarketing() {
+            if (localStorage.getItem('gv_consent') !== 'accepted') return;
+            
+            if (CONFIG.ga4Id) {
+                console.log(`[Marketing] Inicializando GA4: ${CONFIG.ga4Id}`);
+                // Código real do gtag.js iria aqui
+            }
+            if (CONFIG.metaPixelId) {
+                console.log(`[Marketing] Inicializando Meta Pixel: ${CONFIG.metaPixelId}`);
+                // Código real do fbq iria aqui
+            }
+        }
+        
+        // Chama no carregamento
+        window.addEventListener('load', initMarketing);
+
+    </script>
+</body>
+</html>
